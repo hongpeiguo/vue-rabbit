@@ -1,0 +1,186 @@
+/* ==========================================================================
+   通用样式重置与基础设置
+   ========================================================================== */
+
+/*
+ * 1. 应用 border-box 盒模型到所有元素
+ *    这样 width 和 height 属性将包含内容、内边距(padding)和边框(border)，
+ *    使布局计算更可预测。
+ */
+* {
+  box-sizing: border-box;
+}
+
+/*
+ * 2. HTML 和 Body 基础样式
+ */
+html {
+  height: 100%; /* 让 html 元素占满视口高度 */
+  font-size: 14px; /* 设置基础字体大小，作为 rem 单位的基准 */
+}
+
+body {
+  height: 100%; /* 让 body 元素占满视口高度 */
+  color: #333; /* 设置页面默认文本颜色为深灰色 */
+  min-width: 1240px; /* 页面最小宽度，防止在小屏幕上布局错乱 */
+  /*
+   * 设置全局字体族，包含多种常见中文字体，确保跨平台兼容性。
+   * 1em 表示字体大小继承自父元素 (html 的 14px)
+   * line-height: 1.4  设置舒适的行高，提高可读性
+   */
+  font: 1em/1.4 'Microsoft Yahei', 'PingFang SC', 'Avenir', 'Segoe UI',
+  'Hiragino Sans GB', 'STHeiti', 'Microsoft Sans Serif', 'WenQuanYi Micro Hei',
+  sans-serif;
+}
+
+/*
+ * 3. 清零常见元素的默认边距和内边距
+ *    不同浏览器对这些元素的默认样式不同，统一清零可以保证布局一致性。
+ */
+body,
+ul,
+h1,
+h3,
+h4,
+p,
+dl,
+dd {
+  padding: 0;
+  margin: 0;
+}
+
+/*
+ * 4. 链接样式重置
+ */
+a {
+  text-decoration: none; /* 移除链接默认的下划线 */
+  color: #333; /* 设置链接默认颜色 */
+  outline: none; /* 移除链接获得焦点时的默认轮廓线 */
+}
+
+/*
+ * 5. 通用元素样式
+ */
+i {
+  font-style: normal; /* 通常用于图标，避免默认的斜体样式 */
+}
+
+/*
+ * 6. 表单元素样式重置
+ */
+input[type='text'],
+input[type='search'],
+input[type='password'],
+input[type='checkbox'] {
+  padding: 0;
+  outline: none; /* 移除默认的聚焦轮廓 */
+  border: none; /* 移除默认边框 */
+  -webkit-appearance: none; /* 移除 WebKit 浏览器下的默认样式（如圆角） */
+
+  /* 为输入框的占位符设置颜色 */
+  &::placeholder {
+    color: #ccc;
+  }
+}
+
+/*
+ * 7. 图片样式
+ */
+img {
+  max-width: 100%; /* 确保图片不会超出其容器宽度 */
+  max-height: 100%;
+  vertical-align: middle; /* 解决图片与文字对齐时的间隙问题 */
+  /*
+   * 设置图片加载失败或不存在时的备用样式：
+   * 背景色为 #ebebeb，
+   * 并显示一个占位图 (200.png)，居中且 contain 缩放
+   */
+  background: #ebebeb url('@/assets/images/200.png') no-repeat center / contain;
+}
+
+/*
+ * 8. 列表样式
+ */
+ul {
+  list-style: none; /* 移除无序列表的默认项目符号 */
+}
+
+/* ==========================================================================
+   Vue 应用容器样式
+   ========================================================================== */
+
+#app {
+  background: #f5f5f5; /* 应用的整体背景色 */
+  user-select: none; /* 禁止用户选择文本，常用于防止拖拽时误选 */
+}
+
+/* ==========================================================================
+   通用布局组件和工具类
+   ========================================================================== */
+
+/*
+ * 固定宽度的容器，用于居中页面内容
+ */
+.container {
+  width: 1240px; /* 容器宽度 */
+  margin: 0 auto; /* 水平居中 */
+  position: relative; /* 为绝对定位的子元素提供参考 */
+}
+
+/*
+ * 单行文本溢出显示省略号
+ */
+.ellipsis {
+  white-space: nowrap; /* 禁止文本换行 */
+  text-overflow: ellipsis; /* 当文本溢出时显示省略号 */
+  overflow: hidden; /* 隐藏溢出的内容 */
+}
+
+/*
+ * 多行文本（最多2行）溢出显示省略号
+ * 注意：这是一个 WebKit 浏览器的私有属性，兼容性有限
+ */
+.ellipsis-2 {
+  word-break: break-all; /* 允许在单词内换行 */
+  text-overflow: ellipsis;
+  display: -webkit-box; /* 将元素显示为弹性盒模型 */
+  -webkit-box-orient: vertical; /* 设置弹性盒的子元素垂直排列 */
+  -webkit-line-clamp: 2; /* 限制显示的行数为2行 */
+  overflow: hidden;
+}
+
+/*
+ * 浮动工具类
+ */
+.fl {
+  float: left; /* 左浮动 */
+}
+
+.fr {
+  float: right; /* 右浮动 */
+}
+
+/*
+ * 清除浮动的 hack 方法
+ * 使用伪元素 :after 来清除浮动，防止父元素高度塌陷
+ */
+.clearfix:after {
+  content: '.'; /* 必须有内容，才能触发伪元素 */
+  display: block; /* 将伪元素变为块级元素 */
+  visibility: hidden; /* 隐藏内容 */
+  height: 0; /* 高度设为0 */
+  line-height: 0; /* 行高设为0 */
+  clear: both; /* 清除左右浮动 */
+}
+
+/* ==========================================================================
+   第三方组件样式覆盖 (Element UI)
+   ========================================================================== */
+
+/*
+ * 重置 Element UI 面包屑组件中链接的默认字体权重
+ * !important 用于强制覆盖原有的样式
+ */
+.el-breadcrumb__inner.is-link {
+  font-weight: 400 !important;
+}
