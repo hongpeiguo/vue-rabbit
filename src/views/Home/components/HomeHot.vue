@@ -2,7 +2,6 @@
 import HomePanel from "@/views/Home/components/HomePanel.vue";
 import {findHotAPI} from "@/apis/home.js";
 import {onMounted, ref} from "vue";
-import {useIntersectionObserver} from "@vueuse/core";
 const hotList = ref([])
 const getHotList = async () => {
   const res = await findHotAPI()

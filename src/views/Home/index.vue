@@ -3,8 +3,7 @@ import HomeCategory from './components/HomeCategory.vue'
 import HomeBanner from './components/HomeBanner.vue'
 import HomeNew from './components/HomeNew.vue'
 import HomeHot from './components/HomeHot.vue'
-import homeProduct from './components/HomeProduct.vue'
-import HomePanel from "@/views/Home/components/HomePanel.vue";
+import HomeProduct from './components/HomeProduct.vue'
 </script>
 
 <template>
@@ -14,7 +13,7 @@ import HomePanel from "@/views/Home/components/HomePanel.vue";
   </div>
   <HomeNew />
   <HomeHot />
-  <homeProduct />
+  <HomeProduct />
   <!-- 面板组件测试 -->
 <!--  <homePanel title="新鲜好物" subTitle="新鲜出路 品质靠谱">-->
 <!--<div>-->
