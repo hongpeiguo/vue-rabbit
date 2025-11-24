@@ -15,17 +15,17 @@ import HomePanel from "@/views/Home/components/HomePanel.vue";
   <HomeNew />
   <HomeHot />
   <homeProduct />
-  <!-- 面板组件 -->
-  <homePanel title="新鲜好物" subTitle="新鲜好物，好多商品">
-<div>
-  水水水水水水水水
-</div>
-  </homePanel>
-  <homePanel title="人气推荐" subTitle="人气推荐，好多商品">
-    <div>
-      哈哈哈哈哈哈哈
-    </div>
-  </homePanel>
+  <!-- 面板组件测试 -->
+<!--  <homePanel title="新鲜好物" subTitle="新鲜出路 品质靠谱">-->
+<!--<div>-->
+<!--  水水水水水水水水-->
+<!--</div>-->
+<!--  </homePanel>-->
+<!--  <homePanel title="人气推荐" subTitle="人气推荐，好多商品">-->
+<!--    <div>-->
+<!--      哈哈哈哈哈哈哈-->
+<!--    </div>-->
+<!--  </homePanel>-->
 </template>
 
 <style scoped>
