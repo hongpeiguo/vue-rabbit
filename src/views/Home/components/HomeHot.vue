@@ -2,7 +2,7 @@
 import HomePanel from "@/views/Home/components/HomePanel.vue";
 import {findHotAPI} from "@/apis/home.js";
 import {onMounted, ref} from "vue";
-
+import {useIntersectionObserver} from "@vueuse/core";
 const hotList = ref([])
 const getHotList = async () => {
   const res = await findHotAPI()
@@ -16,7 +16,7 @@ onMounted(() => getHotList())
     <ul class="goods-list">
       <li v-for="item in hotList" :key="item.id">
         <RouterLink to="/">
-          <img :src="item.picture" alt="图片网址"/>
+          <img v-img-lazy="item.picture" :src="item.picture" alt="图片网址"/>
           <p class="name">{{ item.title }}</p>
           <p class="price">&yen;{{ item.alt }}</p>
         </RouterLink>
