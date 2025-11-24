@@ -11,12 +11,12 @@ onMounted(() => categoryStore.getCategory())
 </script>
 
 <template>
-  <!-- 二级路由出口 -->
+  <!-- 二级路由出口 注意顺序-->
   <LayoutFixed/>
   <LayoutNav/>
   <LayoutHeader/>
-  <LayoutFooter/>
   <RouterView/>
+  <LayoutFooter/>
 </template>
 
 <style scoped>

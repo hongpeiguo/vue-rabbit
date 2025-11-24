@@ -4,7 +4,6 @@
   <!-- 一级路由组件出口 -->
   <RouterView/>
   <div class="test">
-    test scss
   </div>
 </template>
 
