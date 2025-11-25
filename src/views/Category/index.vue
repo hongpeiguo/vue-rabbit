@@ -2,6 +2,7 @@
 import {getTopCategoryAPI} from '@/apis/category.js'
 import {onMounted, ref} from "vue";
 import {useRoute} from "vue-router";
+import {getBannerAPI} from "@/apis/home.js";
 
 const categoryDate = ref({})
 const route = useRoute()
@@ -14,6 +15,20 @@ const getCategory = async () => {
 }
 onMounted(() => getCategory())
 
+// 获取banner
+const bannerList = ref([])
+const getBanner = async () => {
+  try {
+    const res = await getBannerAPI({
+      distributionSite: '2'
+    })
+    bannerList.value = res.result
+  } catch (error) {
+    console.error("获取轮播图数据失败:", error);
+    bannerList.value = []; // 确保状态是可预测的
+  }
+}
+onMounted(() => getBanner())
 </script>
 
 <template>
@@ -23,8 +38,16 @@ onMounted(() => getCategory())
       <div class="bread-container">
         <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-          <el-breadcrumb-item>{{categoryDate.name}}</el-breadcrumb-item>
+          <el-breadcrumb-item>{{ categoryDate.name }}</el-breadcrumb-item>
         </el-breadcrumb>
+      </div>
+      <!--      轮播图-->
+      <div class="home-banner">
+        <el-carousel height="500px">
+          <el-carousel-item v-for="item in bannerList" :key="item.id">
+            <img :src="item.imgUrl" alt="">
+          </el-carousel-item>
+        </el-carousel>
       </div>
     </div>
   </div>

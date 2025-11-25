@@ -1,8 +1,13 @@
 import httpInstance from '@/utils/http'
 
-export function getBannerAPI() {
+export function getBannerAPI(params = {}) {
+  // 默认是1,1是首页，分类商品页是2
+  const {distributionSite='1'} = params
   return httpInstance({
-    url: '/home/banner'
+    url: '/home/banner',
+    params:{
+      distributionSite
+    }
   })
 }
 

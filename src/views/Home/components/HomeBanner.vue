@@ -5,7 +5,9 @@ import {onMounted, ref} from "vue";
 const bannerList = ref([])
 const getBanner = async () => {
   try {
-    const res = await getBannerAPI()
+    const res = await getBannerAPI({
+
+    })
     bannerList.value = res.result
   } catch (error) {
     console.error("获取轮播图数据失败:", error);
@@ -33,10 +35,7 @@ onMounted(() => getBanner())
 .home-banner {
   width: 1240px;
   height: 500px;
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 98;
+  margin: 0 auto;
 
   img {
     width: 100%;
