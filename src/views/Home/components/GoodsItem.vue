@@ -1,4 +1,16 @@
 <script setup>
+/**
+ * setup实现默认隐式导出，原型如下
+ * export default defineComponent({
+ *   setup() {
+ *     // 这里是你在 <script setup> 中写的代码
+ *     // defineProps 会被处理成组件的 props
+ *     // ...
+ *   },
+ *   template: `...`, // 你的模板内容
+ *   // ...
+ * });
+ */
 defineProps({
   goods: {
     type: Object,
