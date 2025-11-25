@@ -2,6 +2,8 @@
 import {getCategoryFilterAPI} from '@/apis/category'
 import {onMounted, ref} from "vue";
 import {useRoute} from "vue-router";
+import {getSubCategoryAPI} from "@/apis/category";
+import GoodsItem from "@/views/Home/components/GoodsItem.vue";
 // 获取面包屑导航数据
 const filterData = ref({})
 const route = useRoute()
@@ -10,6 +12,20 @@ const getFilterData = async () => {
   filterData.value = res.result
 }
 onMounted(() => getFilterData())
+const goodList =ref([])
+// 封装对象用来传参，针对post请求，页和页大小采用默认值传参
+const reqData = ref({
+  categoryId: route.params.id,
+  page:1,
+  pageSize: 20,
+  sortField: 'publishTime'
+})
+const getGoodList = async () =>{
+  const res = await getSubCategoryAPI(reqData.value)
+  goodList.value = res.result.items
+}
+onMounted(() => getGoodList())
+
 
 
 </script>
@@ -33,15 +49,7 @@ onMounted(() => getFilterData())
       </el-tabs>
       <div class="body">
         <!-- 商品列表-->
-        <div class="bread-container">
-          <el-breadcrumb separator=">">
-            <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-            <el-breadcrumb-item :to="{ path: `/category/${filterData.parentId}` }">
-              {{ filterData.parentName }}
-            </el-breadcrumb-item>
-            <el-breadcrumb-item>{{ filterData.name }}</el-breadcrumb-item>
-          </el-breadcrumb>
-        </div>
+        <GoodsItem v-for="good in goodList" :goods="good" :key="good.id"/>
       </div>
     </div>
   </div>
