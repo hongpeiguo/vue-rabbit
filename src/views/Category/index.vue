@@ -2,16 +2,15 @@
 
 import {getTopCategoryAPI} from '@/apis/category.js'
 import {onMounted, ref} from "vue";
-import {useRoute} from "vue-router";
+import {onBeforeRouteUpdate, useRoute} from "vue-router";
 import {getBannerAPI} from "@/apis/home.js";
 import GoodsItem from "@/views/Home/components/GoodsItem.vue";
 
 const categoryData = ref({})
 const route = useRoute()
-const getCategory = async () => {
-
-  const res = await getTopCategoryAPI(route.params.id)
-
+// 默认参数id
+const getCategory = async (id = route.params.id) => {
+  const res = await getTopCategoryAPI(id)
   console.log('API 返回数据：', res)
   categoryData.value = res.result
 }
@@ -31,6 +30,13 @@ const getBanner = async () => {
   }
 }
 onMounted(() => getBanner())
+
+// 路由参数变化时把分类数据接口重新发送
+onBeforeRouteUpdate((to) => {
+  console.log("路由变化了")
+  console.log(to)
+  getCategory(to.params.id)
+})
 </script>
 
 <template>
