@@ -16,16 +16,18 @@ const router = createRouter({
       children: [
         {
           path: '',
+          name: 'home',
           component: Home
         },
         {
-          path: 'category',
+          path: 'category/:id',
           component: Category
         }
       ]
     },
     {
       path: '/login',
+      name: 'login',
       component: Login
     }
   ],
