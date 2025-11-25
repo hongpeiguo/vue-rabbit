@@ -1,42 +1,13 @@
 <script setup>
-
-import {getTopCategoryAPI} from '@/apis/category.js'
-import {onMounted, ref} from "vue";
-import {onBeforeRouteUpdate, useRoute} from "vue-router";
-import {getBannerAPI} from "@/apis/home.js";
 import GoodsItem from "@/views/Home/components/GoodsItem.vue";
+import {useBanner} from "@/views/Category/composables/useBanner.js";
+import {useCategory} from "@/views/Category/composables/useCategory.js";
 
-const categoryData = ref({})
-const route = useRoute()
-// 默认参数id
-const getCategory = async (id = route.params.id) => {
-  const res = await getTopCategoryAPI(id)
-  console.log('API 返回数据：', res)
-  categoryData.value = res.result
-}
-onMounted(() => getCategory())
 
 // 获取banner
-const bannerList = ref([])
-const getBanner = async () => {
-  try {
-    const res = await getBannerAPI({
-      distributionSite: '2'
-    })
-    bannerList.value = res.result
-  } catch (error) {
-    console.error("获取轮播图数据失败:", error);
-    bannerList.value = []; // 确保状态是可预测的
-  }
-}
-onMounted(() => getBanner())
-
+const {bannerList} = useBanner()
 // 路由参数变化时把分类数据接口重新发送
-onBeforeRouteUpdate((to) => {
-  console.log("路由变化了")
-  console.log(to)
-  getCategory(to.params.id)
-})
+const {categoryData} = useCategory()
 </script>
 
 <template>
