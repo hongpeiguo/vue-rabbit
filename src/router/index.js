@@ -3,7 +3,7 @@ import Login from '@/views/Login/index.vue'
 import Home from '@/views/Home/index.vue'
 import Layout from '@/views/Layout/index.vue'
 import Category from '@/views/Category/index.vue'
-
+import SubCategory from '@/views/SubCategory/index.vue'
 const router = createRouter({
   // 启用 HTML5 History 模式路由（URL 美观无 #）
   // 基于环境变量动态设置应用基础路径
@@ -22,6 +22,10 @@ const router = createRouter({
         {
           path: 'category/:id',
           component: Category
+        },
+        {
+          path: 'category/sub/:id',
+          component: SubCategory
         }
       ]
     },
