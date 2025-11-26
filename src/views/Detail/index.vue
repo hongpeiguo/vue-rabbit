@@ -2,7 +2,7 @@
 import {getDetailAPI} from "@/apis/detail.js";
 import {useRoute} from "vue-router";
 import {onMounted, ref} from "vue";
-
+import DetailHot from "@/views/Detail/components/DetailHot.vue";
 // ref([])和ref({})要注意区分
 const goods = ref({})
 const route = useRoute()
@@ -16,7 +16,7 @@ onMounted(() => getDetail())
 <template>
   <div class="xtx-goods-page">
     <div class="container" v-if="goods.details">
-      <div class="bread-container" >
+      <div class="bread-container">
         <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
           <el-breadcrumb-item :to="{path:`/category/${goods.categories[1].id}`}">
@@ -117,6 +117,10 @@ onMounted(() => getDetail())
             </div>
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
+              <!-- 24h-->
+              <DetailHot/>
+              <!-- 7week-->
+              <DetailHot/>
 
             </div>
           </div>
