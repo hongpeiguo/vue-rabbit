@@ -19,7 +19,8 @@ onMounted(() => getNewList())
   <HomePanel title="新鲜好物" subTitle="新鲜出炉 品质靠谱">
     <ul class="goods-list">
       <li v-for="item in newList" :key="item.id">
-        <RouterLink to="/">
+<!--        用``要:,,,,to配合静态路由，:to配合模板字符串-->
+        <RouterLink :to="`/detail/${item.id}`">
           <img :src="item.picture" alt="图片网址" />
           <p class="name">{{ item.name }}</p>
           <p class="price">&yen;{{ item.price }}</p>
