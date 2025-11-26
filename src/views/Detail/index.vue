@@ -118,9 +118,9 @@ onMounted(() => getDetail())
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
               <!-- 24h-->
-              <DetailHot/>
+              <DetailHot :hotType="1"/>
               <!-- 7week-->
-              <DetailHot/>
+              <DetailHot :hotType="2"/>
 
             </div>
           </div>
