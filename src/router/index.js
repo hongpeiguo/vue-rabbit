@@ -4,6 +4,7 @@ import Home from '@/views/Home/index.vue'
 import Layout from '@/views/Layout/index.vue'
 import Category from '@/views/Category/index.vue'
 import SubCategory from '@/views/SubCategory/index.vue'
+
 const router = createRouter({
   // 启用 HTML5 History 模式路由（URL 美观无 #）
   // 基于环境变量动态设置应用基础路径
@@ -35,6 +36,11 @@ const router = createRouter({
       component: Login
     }
   ],
+  scrollBehavior() {
+    return {
+      top: 0
+    }
+  }
 })
 
 export default router
