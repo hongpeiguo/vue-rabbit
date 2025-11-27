@@ -91,6 +91,7 @@ const updateDisabledStatus = (specs, pathMap) => {
 
 export default {
   name: 'XtxGoodSku',
+  // 决定该组件入参
   props: {
     // specs:所有的规格信息  skus:所有的sku组合
     goods: {
@@ -128,7 +129,7 @@ export default {
         // 从路径字典中得到skuId
         const skuId = pathMap[selectedArr.join(spliter)][0]
         const sku = props.goods.skus.find(sku => sku.id === skuId)
-        // 传递数据给父组件
+        // 传递数据给父组件，决定该组件输出
         emit('change', {
           skuId: sku.id,
           price: sku.price,

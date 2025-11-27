@@ -3,8 +3,8 @@ import {getDetailAPI} from "@/apis/detail.js";
 import {useRoute} from "vue-router";
 import {onMounted, ref} from "vue";
 import DetailHot from "@/views/Detail/components/DetailHot.vue";
-import ImageView from "@/components/ImageView.vue";
-import XtxSku from "@/components/XtxSku/index.vue";
+import XtxImageView from "@/components/ImageView/index.vue";
+
 // ref([])和ref({})要注意区分
 const goods = ref({})
 const route = useRoute()
@@ -42,7 +42,7 @@ const skuChange = (sku) => {
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <ImageView :imageList="goods.mainPictures"/>
+              <XtxImageView :imageList="goods.mainPictures"/>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
