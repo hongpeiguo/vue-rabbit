@@ -9,7 +9,7 @@ import {ref} from "vue";
 const userInfo = ref({
   account: '',
   password: '',
-  agree: true
+  agree: false
 })
 
 // 规则数据对象,required是否必填，message填错时的信息
@@ -21,11 +21,12 @@ const userInfo = ref({
 const rules = {
   account: [{required: true, message: '用户名不能为空', trigger: 'blur'}],
   password: [{required: true, message: '密码不能为空', trigger: 'blur'}, {
-    min: 6,
-    max: 14,
-    message: '密码长度要求6-14个字符'
+    min: 1,
+    max: 1,
+    message: '密码长度要求只有1个字符'
   }],
   agree: [{
+    // 自定义校验逻辑，rule是当前规则，val是输入的数据，callback是校验处理函数，通过时调用
     validator: (rule, val, callback) => {
       return val ? callback() : new Error('请先同意用户协议')
     }
@@ -63,8 +64,8 @@ const rules = {
               <el-form-item prop="password" label="密码">
                 <el-input v-model="userInfo.password"/>
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox size="large">
+              <el-form-item prop="agree" label-width="22px">
+                <el-checkbox v-model="userInfo.agree" size="large">
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
