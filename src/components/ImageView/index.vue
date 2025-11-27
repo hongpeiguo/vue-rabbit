@@ -34,9 +34,9 @@ const top = ref(0)
 const positionX = ref(0)
 const positionY = ref(0)
 watch([elementX, elementY, isOutside], () => {
-  console.log('xy变化了')
+  //console.log('xy变化了')
   if (isOutside.value) return
-  console.log("后续逻辑执行连")
+  //console.log("后续逻辑执行连")
   // 横向
   if (elementX.value > 100 && elementX.value < 300) {
     left.value = elementX.value - 100

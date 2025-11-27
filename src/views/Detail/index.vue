@@ -4,6 +4,7 @@ import {useRoute} from "vue-router";
 import {onMounted, ref} from "vue";
 import DetailHot from "@/views/Detail/components/DetailHot.vue";
 import ImageView from "@/components/ImageView.vue";
+import XtxSku from "@/components/XtxSku/index.vue";
 // ref([])和ref({})要注意区分
 const goods = ref({})
 const route = useRoute()
@@ -12,6 +13,12 @@ const getDetail = async () => {
   goods.value = res.result
 }
 onMounted(() => getDetail())
+
+// sku规格被操作时
+const skuChange = (sku) => {
+  console.log(sku)
+}
+
 </script>
 
 <template>
@@ -84,7 +91,7 @@ onMounted(() => getDetail())
                 </dl>
               </div>
               <!-- sku组件 -->
-
+              <XtxSku :goods="goods" @change="skuChange"/>
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->
