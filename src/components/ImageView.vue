@@ -3,13 +3,20 @@
 import {ref, watch} from "vue";
 import {useMouseInElement} from "@vueuse/core";
 
-const imageList = [
-  "https://yanxuan-item.nosdn.127.net/d917c92e663c5ed0bb577c7ded73e4ec.png",
-  "https://yanxuan-item.nosdn.127.net/e801b9572f0b0c02a52952b01adab967.jpg",
-  "https://yanxuan-item.nosdn.127.net/b52c447ad472d51adbdde1a83f550ac2.jpg",
-  "https://yanxuan-item.nosdn.127.net/f93243224dc37674dfca5874fe089c60.jpg",
-  "https://yanxuan-item.nosdn.127.net/f881cfe7de9a576aaeea6ee0d1d24823.jpg"
-]
+defineProps({
+  imageList: {
+    type: Array,
+    default: () => {
+    }
+  }
+})
+// const imageList = [
+//   "https://yanxuan-item.nosdn.127.net/d917c92e663c5ed0bb577c7ded73e4ec.png",
+//   "https://yanxuan-item.nosdn.127.net/e801b9572f0b0c02a52952b01adab967.jpg",
+//   "https://yanxuan-item.nosdn.127.net/b52c447ad472d51adbdde1a83f550ac2.jpg",
+//   "https://yanxuan-item.nosdn.127.net/f93243224dc37674dfca5874fe089c60.jpg",
+//   "https://yanxuan-item.nosdn.127.net/f881cfe7de9a576aaeea6ee0d1d24823.jpg"
+// ]
 
 // 1.小图切换大图显示
 // 鼠标移动到哪张小图上，i就等于几，作为下标传给下面
@@ -22,13 +29,13 @@ const {elementX, elementY, isOutside} = useMouseInElement(target)
 
 // 3.监听ex，ey的变化，重置left和top，控制滑块跟随鼠标移动
 const left = ref(0)
-const top= ref(0)
+const top = ref(0)
 
-const positionX= ref(0)
-const positionY= ref(0)
-watch([elementX,elementY,isOutside],()=>{
+const positionX = ref(0)
+const positionY = ref(0)
+watch([elementX, elementY, isOutside], () => {
   console.log('xy变化了')
-  if(isOutside.value) return
+  if (isOutside.value) return
   console.log("后续逻辑执行连")
   // 横向
   if (elementX.value > 100 && elementX.value < 300) {
@@ -40,11 +47,19 @@ watch([elementX,elementY,isOutside],()=>{
   }
 
   // 处理边界
-  if (elementX.value > 300) { left.value = 200 }
-  if (elementX.value < 100) { left.value = 0 }
+  if (elementX.value > 300) {
+    left.value = 200
+  }
+  if (elementX.value < 100) {
+    left.value = 0
+  }
 
-  if (elementY.value > 300) { top.value = 200 }
-  if (elementY.value < 100) { top.value = 0 }
+  if (elementY.value > 300) {
+    top.value = 200
+  }
+  if (elementY.value < 100) {
+    top.value = 0
+  }
 
   // 控制大图的显示,小图往左大图往右，故相反
   positionX.value = -left.value * 2
