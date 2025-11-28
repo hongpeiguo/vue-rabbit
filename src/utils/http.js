@@ -2,6 +2,7 @@ import axios from "axios";
 import 'element-plus/theme-chalk/el-message.css'
 import {ElMessage} from "element-plus";
 import {useUserStore} from "@/stores/user.js";
+import router from "@/router/index.js";
 
 const httpInstance = axios.create({
   baseURL: 'https://pcapi-xiaotuxian-front-devtest.itheima.net/',
@@ -22,9 +23,19 @@ httpInstance.interceptors.request.use(config => {
 
 // axios响应式拦截器
 httpInstance.interceptors.response.use(res => res.data, e => {
+  const userStore = useUserStore()
+
   // 统一错误提示
   ElMessage({type: 'warning', message: e.response.data.message})
 
-  return Promise.reject(e)
+  // 401token处理
+  // 1.清除本地用户数据
+  // 2.跳转到登录页
+  if (e.response.status === 401) {
+    userStore.clearUserInfo()
+    router.push('/login')
+  }
+
+  return Promise.reject(e);
 })
 export default httpInstance;
