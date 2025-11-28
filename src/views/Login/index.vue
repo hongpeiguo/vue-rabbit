@@ -12,7 +12,7 @@ import {useUserStore} from "@/stores/user.js";
 
 const userStore = useUserStore();
 const userInfo = ref({
-  account: '18610848230',
+  account: '13888888888',
   password: '123456',
   agree: false
 })
