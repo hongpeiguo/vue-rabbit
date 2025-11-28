@@ -1,7 +1,7 @@
 // 封装购物车模块
 
-import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import {defineStore} from 'pinia'
+import {ref} from 'vue'
 
 
 export const useCartStore = defineStore('cart', () => {
@@ -23,9 +23,15 @@ export const useCartStore = defineStore('cart', () => {
       cartList.value.push(goods)
     }
   }
+
+  const delCart = (skuId) => {
+    const idx = cartList.value.findIndex((item) => skuId === item.skuId)
+    cartList.value.splice(idx, 1)
+  }
+
   return {
     cartList,
-    addCart
+    addCart, delCart
   }
 }, {
   persist: true,
