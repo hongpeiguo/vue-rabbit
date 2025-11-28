@@ -7,12 +7,13 @@
 import {ref} from "vue";
 import {ElMessage} from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
-import {loginAPI} from "@/apis/user.js";
 import {useRouter} from "vue-router";
+import {useUserStore} from "@/stores/user.js";
 
+const userStore = useUserStore();
 const userInfo = ref({
-  account: '',
-  password: '',
+  account: '18610848230',
+  password: '123456',
   agree: false
 })
 
@@ -48,7 +49,7 @@ const doLogin = () => {
   formRef.value.validate(async (valid) => {
     console.log(valid)
     if (valid) {
-      await loginAPI({account, password})
+      await userStore.getUserInfo({account, password})
       // 1. 提示用户
       ElMessage({type: 'success', message: '登录成功'})
       // 2. 跳转首页
