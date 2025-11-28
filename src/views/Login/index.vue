@@ -5,6 +5,10 @@
 
 // 表单数据对象
 import {ref} from "vue";
+import {ElMessage} from 'element-plus'
+import 'element-plus/theme-chalk/el-message.css'
+import {loginAPI} from "@/apis/user.js";
+import {useRouter} from "vue-router";
 
 const userInfo = ref({
   account: '',
@@ -19,11 +23,15 @@ const userInfo = ref({
 // input：输入过程中实时验证（如边打字边提示错误，适合需要即时反馈的场景）；
 // submit：提交表单时统一验证（所有字段在提交时检查）。
 const rules = {
-  account: [{required: true, message: '用户名不能为空', trigger: 'blur'}],
+  account: [{required: true, message: '用户名不能为空', trigger: 'blur'}, {
+    pattern: /^\d{11}$/,  // 严格匹配13位纯数字
+    message: '账号必须是11位数字',
+    trigger: ['blur', 'input']  // 失去焦点+输入时实时验证
+  },],
   password: [{required: true, message: '密码不能为空', trigger: 'blur'}, {
-    min: 1,
-    max: 1,
-    message: '密码长度要求只有1个字符'
+    min: 6,
+    max: 14,
+    message: '密码长度要求6-14个字符'
   }],
   agree: [{
     // 自定义校验逻辑，rule是当前规则，val是输入的数据，callback是校验处理函数，通过时调用
@@ -31,6 +39,22 @@ const rules = {
       return val ? callback() : new Error('请先同意用户协议')
     }
   }]
+}
+
+const formRef = ref(null)
+const router = useRouter()
+const doLogin = () => {
+  const {account, password} = userInfo.value
+  formRef.value.validate(async (valid) => {
+    console.log(valid)
+    if (valid) {
+      await loginAPI({account, password})
+      // 1. 提示用户
+      ElMessage({type: 'success', message: '登录成功'})
+      // 2. 跳转首页
+      router.replace({path: '/'})
+    }
+  })
 }
 </script>
 
@@ -55,8 +79,11 @@ const rules = {
           <a href="javascript:;">账户登录</a>
         </nav>
         <div class="account-box">
+          <!--          :ref是 “JS 操作的入口”：用来牵线搭桥，让脚本能直接操作 DOM 或组件；-->
+          <!--          class是 “样式的开关”：用来控制元素的外观表现，与 JS 逻辑无直接关联。-->
           <div class="form">
-            <el-form :model="userInfo" :rules="rules" label-position="right" label-width="60px"
+            <el-form ref="formRef" :model="userInfo" :rules="rules" label-position="right"
+                     label-width="60px"
                      status-icon>
               <el-form-item prop="account" label="账户">
                 <el-input v-model="userInfo.account"/>
@@ -69,7 +96,7 @@ const rules = {
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="doLogin">点击登录</el-button>
             </el-form>
           </div>
         </div>

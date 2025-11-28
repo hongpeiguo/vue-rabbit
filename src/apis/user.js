@@ -1,0 +1,15 @@
+// 所有和用户相关的接口函数
+import httpInstance from "@/utils/http.js";
+
+
+export const loginAPI = ({account, password}) => {
+  console.log('请求参数：', {account, password});
+  return httpInstance({
+    url: '/login',
+    method: 'POST',
+    data: {
+      account,
+      password
+    }
+  })
+}
